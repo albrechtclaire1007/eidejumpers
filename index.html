@@ -4,7 +4,7 @@ const images={1:'R6M0ggth',2:'dkq055CC',3:'5Yxtsszw',4:'8J1CZZvd',6:'jwsjMMfQ',7
 const form=document.querySelector('#order'),size=document.querySelector('#size'),button=document.querySelector('#submit'),status=document.querySelector('#status');
 const models=document.querySelector('#models');
 for(const [n,path] of Object.entries(images)){
-  models.insertAdjacentHTML('beforeend',`<div class="model-card"><label class="option"><input type="radio" name="model" value="${n}" required aria-label="Design ${n}"><a href="#" class="model-preview" data-model="${n}" aria-label="Open design ${n} full screen"><img src="https://i.postimg.cc/${path}/${n}.png" alt="Jumper design ${n}"></a><strong>Design ${n}</strong></label><button type="button" class="preview-btn" data-model="${n}">Open full screen</button></div>`)
+  models.insertAdjacentHTML('beforeend',`<div class="model-card"><label class="option"><input type="radio" name="model" value="${n}" required aria-label="Design ${n}"><a href="#" class="model-preview" data-model="${n}" aria-label="Open design ${n} full screen"><img src="./${n}.png" alt="Jumper design ${n}"></a><strong>Design ${n}</strong></label><button type="button" class="preview-btn" data-model="${n}">Open full screen</button></div>`)
 }
 const designNumbers=Object.keys(images);
 const lightbox=document.querySelector('#lightbox');
@@ -14,7 +14,7 @@ function showDesign(){
   const n=designNumbers[current];
   document.querySelector('#lightboxTitle').textContent='Design '+n;
   const img=document.querySelector('#previewImage');
-  img.src=`https://i.postimg.cc/${images[n]}/${n}.png`;
+  img.src=`./${n}.png`;
   img.alt='Jumper design '+n;
 }
 function openPreview(model){
